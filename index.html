@@ -2,6 +2,48 @@
 <html>
 <head>
   <meta charset="utf-8">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MDH3CZKZB0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MDH3CZKZB0');
+</script>
+
+<!-- Meta Pixel -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '969696222625623');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=969696222625623&ev=PageView&noscript=1"/></noscript>
+
+<!-- Clics en WhatsApp -->
+<script>
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+    if (!a) return;
+    var href = decodeURIComponent(a.getAttribute('href') || '');
+    var tipo = /cotizar/i.test(href) ? 'cotizacion'
+             : /comprador|estado de mi env/i.test(href) ? 'comprador'
+             : 'general';
+    if (window.fbq) {
+      fbq('track', 'Contact', { content_name: tipo });
+      if (tipo === 'cotizacion') fbq('track', 'Lead', { content_name: 'cotizar envios' });
+    }
+    if (window.gtag) {
+      gtag('event', 'contacto_whatsapp', { tipo: tipo });
+      if (tipo === 'cotizacion') gtag('event', 'generate_lead', { metodo: 'whatsapp' });
+    }
+  }, true);
+</script>
+
   <title>Pro Courrier — Partner Certificado de Mercado Libre | Logística e-commerce CABA y GBA</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
